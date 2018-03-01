@@ -27,4 +27,21 @@ const React = {
 }
 export default React;
 ```
-我们可以知道`Component`是在 `ReactBaseClasses`中定义的。
+我们可以知道`Component`是在 `ReactBaseClasses`中定义的。如下代码摘自 `ReactBaseClasses.js`:
+```
+function Component(props, context, updater) {
+  this.props = props;
+  this.context = context;
+  this.refs = emptyObject;
+  // We initialize the default updater but the real one gets injected by the
+  // renderer.
+  this.updater = updater || ReactNoopUpdateQueue;
+}
+Component.prototype.isReactComponent = {};
+Component.prototype.setState = function(partialState, callback) {
+}
+Component.prototype.forceUpdate = function(callback) {
+  this.updater.enqueueForceUpdate(this, callback, 'forceUpdate');
+};
+export {Component, PureComponent};
+```
