@@ -19,10 +19,94 @@ const element = React.createElement(
 const container = document.getElementById('root');
 ReactDOM.render(element, container);
 ```
-在这个例子中我们要关注的是 `ReactDOM.Render()` 方法是如何工作的。
+在这个例子中我们要关注的是 `ReactDOM.Render()` 方法是如何工作的。如下代码摘自 [`ReactDOM.js`](https://github.com/facebook/react/blob/master/packages/react-dom/src/client/ReactDOM.js):
 
-## 组件的例子
-这是一个使用了组件的例子
+```
+const ReactDOM: Object = {
+  render(
+    element: React$Element<any>,
+    container: DOMContainer,
+    callback: ?Function,
+  ) {
+    return legacyRenderSubtreeIntoContainer(
+      null,
+      element,
+      container,
+      false,
+      callback,
+    );
+  },
+}
+
+function legacyRenderSubtreeIntoContainer(
+  parentComponent: ?React$Component<any, any>,
+  children: ReactNodeList,
+  container: DOMContainer,
+  forceHydrate: boolean,
+  callback: ?Function,
+) {
+  // TODO: Ensure all entry points contain this check
+  invariant(
+    isValidContainer(container),
+    'Target container is not a DOM element.',
+  );
+
+  if (__DEV__) {
+    topLevelUpdateWarnings(container);
+  }
+
+  // TODO: Without `any` type, Flow says "Property cannot be accessed on any
+  // member of intersection type." Whyyyyyy.
+  let root: Root = (container._reactRootContainer: any);
+  if (!root) {
+    // Initial mount
+    root = container._reactRootContainer = legacyCreateRootFromDOMContainer(
+      container,
+      forceHydrate,
+    );
+    if (typeof callback === 'function') {
+      const originalCallback = callback;
+      callback = function() {
+        const instance = DOMRenderer.getPublicRootInstance(root._internalRoot);
+        originalCallback.call(instance);
+      };
+    }
+    // Initial mount should not be batched.
+    DOMRenderer.unbatchedUpdates(() => {
+      if (parentComponent != null) {
+        root.legacy_renderSubtreeIntoContainer(
+          parentComponent,
+          children,
+          callback,
+        );
+      } else {
+        root.render(children, callback);
+      }
+    });
+  } else {
+    if (typeof callback === 'function') {
+      const originalCallback = callback;
+      callback = function() {
+        const instance = DOMRenderer.getPublicRootInstance(root._internalRoot);
+        originalCallback.call(instance);
+      };
+    }
+    // Update
+    if (parentComponent != null) {
+      root.legacy_renderSubtreeIntoContainer(
+        parentComponent,
+        children,
+        callback,
+      );
+    } else {
+      root.render(children, callback);
+    }
+  }
+  return DOMRenderer.getPublicRootInstance(root._internalRoot);
+}
+```
+
+## 一个使用了组件的例子
 
 ```
 var React = require('react');
