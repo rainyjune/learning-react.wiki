@@ -16,3 +16,4 @@ class MyComponent extends React.Component {
 
 ReactDOM.render(<MyComponent />, node);
 ```
+我们的类 `MyComponent` 继承自 React.Component，它实现了一个 `render()` 方法。
