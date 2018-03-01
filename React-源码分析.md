@@ -19,6 +19,7 @@ const element = React.createElement(
 const container = document.getElementById('root');
 ReactDOM.render(element, container);
 ```
+在这个例子中我们要关注的是 `ReactDOM.Render()` 方法是如何工作的。
 
 ## 组件的例子
 这是一个使用了组件的例子
