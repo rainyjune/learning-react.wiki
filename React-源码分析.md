@@ -1,3 +1,18 @@
 React 在 Github 上的地址是 [https://github.com/facebook/react/](https://github.com/facebook/react/)
 
 源码采用模块化开发，同时使用了 TypeScript，刚接触可能会有一些困难。
+
+先从一个基本的例子开始
+
+```
+var React = require('react');
+var ReactDOM = require('react-dom');
+
+class MyComponent extends React.Component {
+  render() {
+    return <div>Hello World</div>;
+  }
+}
+
+ReactDOM.render(<MyComponent />, node);
+```
