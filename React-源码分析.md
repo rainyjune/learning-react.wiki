@@ -16,4 +16,15 @@ class MyComponent extends React.Component {
 
 ReactDOM.render(<MyComponent />, node);
 ```
-我们的类 `MyComponent` 继承自 React.Component，它实现了一个 `render()` 方法。
+我们的类 `MyComponent` 继承自 `React.Component`，它实现了一个 `render()` 方法。
+
+如下是 `React.js` 的代码片段：
+```
+import {Component, PureComponent} from './ReactBaseClasses';
+
+const React = {
+  Component,
+}
+export default React;
+```
+我们可以知道`Component`是在 `ReactBaseClasses`中定义的。
