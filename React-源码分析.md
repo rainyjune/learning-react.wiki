@@ -1,7 +1,7 @@
 React 在 Github 上的地址是 [https://github.com/facebook/react/](https://github.com/facebook/react/)
 
 源码采用模块化开发，同时使用了 TypeScript，刚接触可能会有一些困难。
-
+## 基础的例子
 先从一个基础的[例子](https://raw.githubusercontent.com/reactjs/reactjs.org/master/static/html/single-file-example.html)开始
 ```
 ReactDOM.render(
@@ -9,8 +9,18 @@ ReactDOM.render(
   document.getElementById('root')
 );
 ```
+它实现的功能是把 `<h1>Hello, world!</h1>`注入到页面中id为 `root`的元素里。这里使用了 JSX 句法，JSX是一种句法扩展，默认是不被浏览器识别的，需要借助例如 babel 的工具翻译为浏览器JS引擎能识别的句法。如下是babel解释后的语句：
+```
+const element = React.createElement(
+  'h1',
+  null,
+  'Hello, world!'
+);
+const container = document.getElementById('root');
+ReactDOM.render(element, container);
+```
 
-
+## 组件的例子
 这是一个使用了组件的例子
 
 ```
